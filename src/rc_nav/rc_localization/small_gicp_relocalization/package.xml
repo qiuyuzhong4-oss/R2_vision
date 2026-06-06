@@ -4,9 +4,9 @@
   <name>small_gicp_relocalization</name>
   <version>1.0.5</version>
   <description>Using small_gicp to relocalize robot pose</description>
-  <maintainer email="lihanchen2004@163.com">Lihan Chen</maintainer>
+  <maintainer email="qiuyuzhong4@gmail.com">liantian</maintainer>
   <license>Apache-2.0</license>
-  <author email="lihanchen2004@163.com">Lihan Chen</author>
+  <author email="qiuyuzhong4@gmail.com">liantian</author>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

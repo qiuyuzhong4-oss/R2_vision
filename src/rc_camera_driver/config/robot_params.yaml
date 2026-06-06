@@ -1,0 +1,103 @@
+# ============================================================
+# 机器人运动学参数 (v2 — 云台+吸盘杆结构)
+# ============================================================
+# 新机械结构 (2026-05):
+#   相机1: 安装在云台上 (固定基座, 接收yaw/pitch角度)
+#   相机2: 安装在吸盘杆舵机输出端上方 (跟随吸盘舵机转动)
+#   吸盘:  单杆结构, 一端电机(连底盘), 一端舵机(连吸盘)
+#
+# TF树:
+#   base_link (导航系统已有)
+#     ├── gimbal_base   ← 静态 (固定偏移)
+#     │     └── camera1 ← 动态 (云台yaw/pitch)
+#     └── rod_base      ← 静态 (固定偏移, 杆基座/电机安装位)
+#           └── rod            ← 动态 (杆电机角度)
+#                 └── suction_servo ← 动态 (吸盘舵机角度)
+#                       ├── camera2      ← 静态 (固定在舵机输出端上方)
+#                       └── suction_cup  ← 静态 (吸盘相对舵机输出端偏移)
+#
+# 单位: 米(m), 角度: 度(°)
+# 坐标系: ROS REP-103 (X前 Y左 Z上)
+# ============================================================
+
+robot:
+  # --- 云台基座 → base_link 的固定偏移 ---
+  # 来源: 机械图纸, base_link原点 → 云台安装面中心
+  base_to_gimbal:
+    x: -0.09514  # mm→m: -95.14mm
+    y:  0.32244  # mm→m: 322.44mm
+    z:  0.65387  # mm→m: 653.87mm
+
+  # --- 吸盘杆基座(电机安装位) → base_link 的固定偏移 ---
+  # 假设: 零位时杆沿+X水平, 杆长使舵机到达机械图纸标注位置
+  # 机械图纸: 舵机(吸盘端)位置 = (283.93, 0, 644.29) mm @零位
+  # 杆长: 0.28393 m (沿X方向), 因此基座在 (0, 0, 644.29) mm
+  base_to_rod_base:
+    x: 0.0       # TODO: 确认电机安装位X偏移
+    y: 0.0       # 几何中心重合
+    z: 0.64429   # mm→m, 底盘到杆基座高度
+
+  # --- 吸盘杆参数 ---
+  # 杆从电机(rod_base)到舵机(suction_cup端)的长度
+  rod_length: 0.28393  # mm→m, 使舵机在零位到达X=283.93mm
+
+  # 零位时杆的方向 (基座→舵机端)
+  rod_direction_zero:
+    x: 1.0   # 沿底盘前方
+    y: 0.0
+    z: 0.0   # 水平
+
+  # 电机旋转轴 (杆绕何轴旋转)
+  rod_motor_axis: "y"  # 绕Y轴俯仰 (上下摆动)
+
+  # 吸盘舵机旋转轴 (camera2 会跟随该舵机一起转)
+  suc_servo_axis: "y"
+
+  # 吸盘中心相对舵机输出端坐标系的固定偏移
+  suction_servo_to_cup:
+    x: 0.0
+    y: 0.0
+    z: -0.05  # TODO: 机械确认吸盘中心到舵机输出端距离
+
+  # --- 关节限位 ---
+  joint_limits:
+    # 云台
+    gimbal_yaw:
+      min: -180.0
+      max:  180.0
+    gimbal_pitch:
+      min: -90.0
+      max:  90.0
+    # 吸盘杆
+    rod_motor:          # 杆电机 (控制杆俯仰)
+      min: -90.0
+      max:  90.0
+    suc_servo:          # 吸盘舵机 (控制吸盘角度)
+      min: -60.0
+      max:  60.0
+
+# 订阅的MCU数据话题 (串口驱动发布)
+mcu_topic: "/data_mcu"
+
+# 杆电机角度: 单电机直接读取
+# (旧升降杆字段 pole_lift_front/pole_lift_back 已废弃, 不再使用)
+rod_motor_mode: "direct"  # "direct" — 单电机直接读取
+
+# 舵机/云台角度字段 (待电控在 DataMCU.msg 中添加后启用)
+# 目前 calibration_node.py 中默认为0
+servo_fields:
+  gimbal_yaw:   "gimbal_yaw_deg"    # 云台偏航 (待电控添加)
+  gimbal_pitch: "gimbal_pitch_deg"  # 云台俯仰 (待电控添加)
+  rod_motor:    "rod_motor_deg"     # 杆电机角度 (待电控添加)
+  suc_servo:    "suc_servo_deg"     # 吸盘舵机角度 (待电控添加)
+
+# TF帧名称
+frames:
+  world:        "map"              # 世界坐标系 (导航系统提供)
+  base:         "base_link"        # 机器人底座 (导航系统提供)
+  gimbal_base:  "gimbal_base"      # 云台基座
+  camera1:      "camera1"          # 云台相机 (D435)
+  rod_base:     "rod_base"         # 吸盘杆基座 (电机安装位)
+  suction_servo: "suction_servo"   # 吸盘舵机输出端
+  suction_cup:  "suction_cup"      # 吸盘
+  camera2:      "camera2"          # 吸盘相机 (D435, 跟随舵机转动)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Low-load Intel RealSense D435 wrapper used by rc_camera_driver.
+"""Low-load Intel RealSense D435 wrapper used by rc_camera.
 
 The camera node polls frames only when it is ready to process them. This keeps
 USB/CPU load lower than a background grab thread when LiDAR and navigation are

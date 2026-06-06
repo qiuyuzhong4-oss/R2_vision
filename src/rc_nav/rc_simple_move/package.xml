@@ -3,7 +3,7 @@
   <name>rc_simpal_move</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="1683502971@qq.com">robofish</maintainer>
+  <maintainer email="your_email@example.com">Your Name</maintainer>
   <license>TODO: License declaration</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

@@ -11,7 +11,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
-    pkg_share = get_package_share_directory('rc_camera_driver')
+    pkg_share = get_package_share_directory('rc_camera')
     params_file = os.path.join(pkg_share, 'config', 'camera_driver.yaml')
 
     enable_camera1 = LaunchConfiguration('enable_camera1')
@@ -57,7 +57,7 @@ def generate_launch_description():
         DeclareLaunchArgument('weapon_model_path', default_value=''),
         DeclareLaunchArgument('model_imgsz', default_value='320'),
         Node(
-            package='rc_camera_driver',
+            package='rc_camera',
             executable='camera_detection_node.py',
             name='camera_detection_node',
             output='screen',

@@ -171,7 +171,7 @@ slam_toolbox 通常会保存到：
 ├── RC_2026.posegraph   # 可选建图状态文件，R2 常规导航不要求
 └── RC_2026.pgm        # 对应的栅格地图
 ```
-其中 `~/.ros` 是 ROS 默认的缓存目录，`~` 表示当前用户主目录（如 `/home/robofish/`）。
+其中 `~/.ros` 是 ROS 默认的缓存目录，`~` 表示当前用户主目录（如 `~/`）。
 
 如果后续要用本项目的 `localization:=slam_toolbox` 分支加载这个状态，需要把同名前缀的 `.posegraph` 放到 `src/rc_nav/rc_nav_bringup/map/` 下：
 

@@ -6,9 +6,9 @@
   <description>
     Gazebo simulation package for custom navigation scenes
   </description>
-  <maintainer email="lihanchen2004@163.com">Lihan Chen</maintainer>
+  <maintainer email="qiuyuzhong4@gmail.com">liantian</maintainer>
   <license>TODO</license>
-  <author email="lihanchen2004@163.com">Lihan Chen</author>
+  <author email="qiuyuzhong4@gmail.com">liantian</author>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
   <depend>gazebo_ros_pkgs</depend>

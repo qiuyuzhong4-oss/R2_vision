@@ -3,7 +3,7 @@
   <name>rc_serial_driver</name>
   <version>0.0.0</version>
   <description>ROS 2 serial driver for RC messages</description>
-  <maintainer email="your_email@example.com">Your Name</maintainer>
+  <maintainer email="qiuyuzhong4@gmail.com">liantian</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

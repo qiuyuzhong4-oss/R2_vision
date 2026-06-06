@@ -1,0 +1,112 @@
+# 航点文件
+# 使用方法：ros2 run rc26_nav.py --waypoints-file src/rc_nav/rc_nav_bringup/waypoints/RC_2026.yaml
+#
+# 格式说明：
+# - name: 航点名称（如 p1, p2）
+# - x, y: 目标点坐标（单位：米）
+# - theta: 到达目标后的朝向角。小于 2pi 的值按弧度处理；较大的值兼容为角度。
+# - yaw_deg: 到达目标后的朝向角（单位：度），推荐新航点使用这个字段。
+# - speed: 到达该点时的速度（单位：m/s），不填则使用默认速度
+# - wait_time: 到达后等待时间（单位：秒，0 = 不等待）
+# - step_template: 到达该航点后、跑向下一个航点前下发的台阶模板；1 = 车头向前上 200mm
+# - step_travel_dir: 台阶行进方向；0 = 车头向前，1 = 车尾向前
+# - step_target_yaw_rad: 发给下位机的台阶目标 yaw（单位：弧度）
+# - step_yaw_tolerance_rad: 发给下位机的台阶 yaw 容差（单位：弧度）
+#
+# 朝向角参考：
+# - yaw_deg: 0.0      = 朝向 +X 方向（东）
+# - yaw_deg: 90.0     = 朝向 +Y 方向（北）
+# - yaw_deg: 180.0    = 朝向 -X 方向（西）
+# - yaw_deg: -90.0    = 朝向 -Y 方向（南）
+# - yaw_deg: 45.0     = 朝向东北方向
+
+default_speed: 0.4
+frame_id: map
+
+# 发 PC_CMD_POLE(0x11) 时使用。
+# 写单个数值时会同时作为 lift[0] 和 lift[1] 下发。
+pole_lift: 3.0
+mode: 1.0
+step_yaw_tolerance_rad: 0.0872665
+
+waypoints:
+  - name: p1
+    x: 0.60
+    y: -2.44
+    theta: -8.5
+    speed: 0.5
+    wait_time: 0
+    step_template: 1
+    step_travel_dir: 0
+    step_target_yaw_rad: -0.148353
+
+  - name: p2
+    x: 1.72
+    y: -2.73
+    theta: -8.5
+    speed: 0.5
+    wait_time: 0
+    step_template: 1
+    step_travel_dir: 0
+    step_target_yaw_rad: -0.148353
+
+  - name: p3
+    x: 2.87
+    y: -2.87
+    theta: -8.5
+    speed: 0.4
+    wait_time: 2
+    step_template: 1
+    step_travel_dir: 0
+    step_target_yaw_rad: -0.148353
+
+  - name: p4
+    x: 4.06
+    y: -3.09
+    theta: -8.5
+    speed: 0.35
+    wait_time: 0
+    step_template: 3
+    step_travel_dir: 0
+    step_target_yaw_rad: -0.148353
+
+  - name: p5
+    x: 5.27
+    y: -3.09
+    theta: -8.5    
+    speed: 0.35
+    wait_time: 0
+    step_template: 3
+    step_travel_dir: 0
+    step_target_yaw_rad: -1.680752
+
+
+
+
+  - name: p6
+    x: 5.15
+    y: -4.41
+    theta: -96.3
+    speed: 0.35
+    wait_time: 0
+    step_template: 1
+    step_travel_dir: 0
+    step_target_yaw_rad: -3.131120
+
+
+  - name: p7
+    x: 5.05
+    y: -4.56
+    theta: -96.3
+    speed: 0.35
+    wait_time: 0
+    step_template: 3
+    step_travel_dir: 0
+    step_target_yaw_rad: -3.131120
+
+  - name: p8
+    x: 3.90
+    y: -4.4
+    theta: -179.4   
+    speed: 0.35
+    wait_time: 0

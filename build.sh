@@ -1,4 +1,4 @@
-colcon build --symlink-install
+colcon build --symlink-install --parallel-workers 4
 
 
 

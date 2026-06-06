@@ -4,7 +4,7 @@
 
 当前项目重点是基于 `RC_2026` 场地模型完成仿真建图与导航验证：使用 Livox/MID360 仿真雷达获取点云，通过 FAST-LIO、slam_toolbox、ICP 等模块生成地图、完成定位，并交给 Nav2 进行路径规划和控制。
 
-本项目由 `/home/robofish/MOVE_AI` 迁移而来，但 R2 当前导航地图不依赖 MOVE_AI 中的 `*.posegraph` 文件。R2 常规运行只需要 Nav2 的 `*.yaml/*.pgm` 2D 栅格地图和 ICP/GICP 的 `*.pcd` 点云地图；`*.posegraph` 只是 slam_toolbox 保存的建图会话状态，只有继续加载 slam_toolbox 建图/定位时才需要。
+本项目由上游项目 `MOVE_AI` 迁移而来，但 R2 当前导航地图不依赖 MOVE_AI 中的 `*.posegraph` 文件。R2 常规运行只需要 Nav2 的 `*.yaml/*.pgm` 2D 栅格地图和 ICP/GICP 的 `*.pcd` 点云地图；`*.posegraph` 只是 slam_toolbox 保存的建图会话状态，只有继续加载 slam_toolbox 建图/定位时才需要。
 
 ## 项目概括
 
@@ -214,7 +214,7 @@ ros2 topic echo /data_pc --filter "m.command_cmd == 32"
 src/rc_serial_driver/config/serial_driver.yaml
 ```
 
-默认设备为 `/dev/ttyACM0`，波特率为 `115200`。如果下位机枚举成 `/dev/ttyUSB0` 或其他设备名，修改 `serial_driver.yaml` 中的 `device_name` 后重新启动串口驱动。
+默认设备为 `/dev/ttyUSB0`，波特率为 `115200`。如果下位机枚举成其他设备名，修改 `serial_driver.yaml` 中的 `device_name` 后重新启动串口驱动。
 
 ### 6. 启动决策节点
 

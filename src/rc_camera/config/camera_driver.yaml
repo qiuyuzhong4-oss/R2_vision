@@ -21,7 +21,7 @@ camera_detection_node:
     round_robin_cameras: true
     show_debug: false
 
-    # Models default to package-local files under share/rc_camera_driver/model.
+    # Models default to package-local files under share/rc_camera/model.
     # Keep camera2 and debug windows disabled to avoid competing with LiDAR.
     enable_kfs_model: true
     enable_gan_model: false

@@ -36,6 +36,7 @@ __pycache__/
 # Large binary assets that should not be pushed through regular Git
 src/rc_nav/rc_localization/FAST_LIO/doc/*.gif
 src/rc_nav/rc_localization/FAST_LIO/doc/*.pdf
-src/rc_nav/rc_nav_bringup/PCD/*.pcd
 src/rc_nav/rc_simulation/livox_laser_simulation_RO2/scan_mode/*.csv
-src/rc_camera/model/*.pt
+
+# Camera calibration output (environment-specific)
+src/data/output/*.npy

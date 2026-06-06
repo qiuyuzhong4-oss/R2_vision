@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(rc_camera_driver)
+project(rc_camera)
 
 find_package(ament_cmake REQUIRED)
 

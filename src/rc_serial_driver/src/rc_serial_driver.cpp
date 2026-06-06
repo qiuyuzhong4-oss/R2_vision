@@ -110,7 +110,7 @@ RCSerialDriver::RCSerialDriver(const rclcpp::NodeOptions &options)
   is_connected_(false),
   last_receive_time_(std::chrono::steady_clock::now())
 {
-  device_name_ = this->declare_parameter("device_name", std::string("/dev/ttyACM0"));
+  device_name_ = this->declare_parameter("device_name", std::string("/dev/ttyUSB0"));
   baud_rate_ = this->declare_parameter("baud_rate", 115200);
   reconnect_interval_ms_ = this->declare_parameter("reconnect_interval_ms", 1000);
   enable_statistics_ = this->declare_parameter("enable_statistics", true);

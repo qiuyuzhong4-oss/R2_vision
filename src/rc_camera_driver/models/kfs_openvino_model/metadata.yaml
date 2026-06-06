@@ -1,0 +1,54 @@
+description: Ultralytics kfs model trained on data.yaml
+author: Ultralytics
+date: '2026-05-27T01:04:57.543758'
+version: 8.4.54
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 32
+task: detect
+batch: 1
+imgsz:
+- 320
+- 320
+names:
+  0: class_0
+  1: class_1
+  2: class_2
+  3: class_3
+  4: class_4
+  5: class_5
+  6: class_6
+  7: class_7
+  8: class_8
+  9: class_9
+  10: class_10
+  11: class_11
+  12: class_12
+  13: class_13
+  14: class_14
+  15: class_15
+  16: class_16
+  17: class_17
+  18: class_18
+  19: class_19
+  20: class_20
+  21: class_21
+  22: class_22
+  23: class_23
+  24: class_24
+  25: class_25
+  26: class_26
+  27: class_27
+  28: class_28
+  29: class_29
+  30: class_30
+args:
+  data: null
+  batch: 1
+  fraction: 1.0
+  half: false
+  int8: false
+  dynamic: false
+  nms: false
+channels: 3
+end2end: false

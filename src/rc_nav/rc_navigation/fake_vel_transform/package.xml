@@ -7,8 +7,8 @@
   <version>0.1.0</version>
   <description>A template for ROS packages.</description>
   <license>MIT</license>
-  <author email="lihanchen2004@163.com">Lihan Chen</author>
-  <maintainer email="lihanchen2004@163.com">Lihan Chen</maintainer>
+  <author email="qiuyuzhong4@gmail.com">liantian</author>
+  <maintainer email="qiuyuzhong4@gmail.com">liantian</maintainer>
 
   <!-- buildtool_depend: dependencies of the build process -->
   <buildtool_depend>ament_cmake</buildtool_depend>

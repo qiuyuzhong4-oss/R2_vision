@@ -12,7 +12,7 @@
 
 示例：
     ros2 run rc_nav_bringup waypoint_loader.py --ros-args \
-        -p waypoints_file:=/home/user/桌面/26_R2_version/src/rc_nav/rc_nav_bringup/waypoints/RC_2026.yaml
+        -p waypoints_file:=<项目根>/src/rc_nav/rc_nav_bringup/waypoints/RC_2026.yaml
 """
 
 import rclpy

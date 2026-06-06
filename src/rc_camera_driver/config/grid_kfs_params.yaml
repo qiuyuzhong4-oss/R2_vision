@@ -1,0 +1,55 @@
+grid_kfs_node:
+  ros__parameters:
+    pointcloud_topic: /livox/lidar/pointcloud
+    pointcloud_frame_override: ""
+    camera_frame: camera1
+    output_topic: /grid_kfs_info
+    debug_image_topic: /grid_kfs/debug_image
+    publish_rate_hz: 5.0
+
+    # Use "realsense" for a direct D435 color stream, or "ros_topic" if an
+    # external camera driver already publishes Image + CameraInfo.
+    image_source: realsense
+    camera_serial: ""
+    color_width: 640
+    color_height: 480
+    color_fps: 30
+    image_topic: /camera/color/image_raw
+    camera_info_topic: /camera/color/camera_info
+
+    # LiDAR-frame ROI containing only the acrylic 3x3 grid as much as possible.
+    # Tune these first on the real robot.
+    roi_min: [0.2, -1.5, -1.0]
+    roi_max: [4.0, 1.5, 1.5]
+    max_cloud_points: 12000
+    voxel_size: 0.015
+    min_roi_points: 80
+    min_plane_inliers: 60
+    ransac_iterations: 120
+    ransac_distance: 0.025
+
+    # The detector estimates the 4 vertical and 4 horizontal grid lines from
+    # point density; if acrylic returns are weak it falls back to even 3x3 bounds.
+    bound_percentile: 2.0
+    use_histogram_lines: true
+    histogram_bins: 96
+    line_peak_min_separation_ratio: 0.18
+    line_peak_prominence_ratio: 0.18
+    swap_axes: false
+    flip_cols: false
+    flip_rows: false
+    auto_orient_by_image: true
+
+    # Color decision inside each cell. cell_sample_scale shrinks the polygon so
+    # acrylic ribs/borders do not dominate the HSV mask.
+    cell_sample_scale: 0.70
+    min_cell_area_px: 120
+    color_min_ratio: 0.035
+    color_dominance_ratio: 1.20
+    can_push_policy: occupied
+
+    cloud_timeout_sec: 0.5
+    image_timeout_sec: 0.5
+    tf_timeout_sec: 0.2
+    use_latest_tf: true
+    debug_view: true

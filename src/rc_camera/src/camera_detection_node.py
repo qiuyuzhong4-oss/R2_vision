@@ -49,7 +49,7 @@ def _as_bool(value) -> bool:
 
 def _default_model_path(filename: str) -> str:
     try:
-        return str(Path(get_package_share_directory('rc_camera_driver')) / 'model' / filename)
+        return str(Path(get_package_share_directory('rc_camera')) / 'model' / filename)
     except (PackageNotFoundError, LookupError):
         return str(Path(__file__).resolve().parents[1] / 'model' / filename)
 
@@ -63,7 +63,7 @@ def _resolve_model_path(raw_path: str, default_filename: str) -> str:
     source_root = Path(__file__).resolve().parents[1]
     source_candidates = (source_root / path, source_root / 'model' / path.name)
     try:
-        share_root = Path(get_package_share_directory('rc_camera_driver'))
+        share_root = Path(get_package_share_directory('rc_camera'))
         for candidate in (share_root / path, share_root / 'model' / path.name):
             if candidate.exists():
                 return str(candidate)

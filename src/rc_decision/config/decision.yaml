@@ -1,0 +1,14 @@
+rc_decision:
+  ros__parameters:
+    waypoints_file: src/rc_nav/rc_nav_bringup/waypoints/RC_2026.yaml
+    default_speed: 0.4
+    waypoint_tolerance: 0.15
+    yaw_tolerance_deg: 3.0
+    step_yaw_tolerance_rad: 0.0523598776
+    nav_control_mode: 1
+    publish_rate_hz: 10.0
+    data_ai_topic: /data_ai
+    step_cmd_topic: /step_cmd
+    data_mcu_topic: /data_mcu
+    nav_goal_topic: /nav_goal
+    nav_status_topic: /nav_status

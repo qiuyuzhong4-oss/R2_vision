@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <package format="3">
-  <name>rc_camera_driver</name>
+  <name>rc_camera</name>
   <version>0.0.0</version>
   <description>Camera driver package (Intel D435 / HK camera)</description>
-  <maintainer email="your_email@example.com">Your Name</maintainer>
+  <maintainer email="qiuyuzhong4@gmail.com">liantian</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

@@ -4,9 +4,9 @@
   <name>rc_nav_bringup</name>
   <version>0.0.0</version>
   <description>TODO: Package description</description>
-  <maintainer email="lihanchen2004@163.com">Lihan Chen</maintainer>
+  <maintainer email="qiuyuzhong4@gmail.com">liantian</maintainer>
   <license>MIT</license>
-  <author email="lihanchen2004@163.com">Lihan Chen</author>
+  <author email="qiuyuzhong4@gmail.com">liantian</author>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
   <build_depend>sensor_msgs</build_depend>
