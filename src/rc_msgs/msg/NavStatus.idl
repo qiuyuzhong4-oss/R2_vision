@@ -1,0 +1,12 @@
+module rc_msgs {
+  module msg {
+    struct NavStatus {
+      float current_x;
+      float current_y;
+      float current_angle;
+      uint8 status;
+      float distance;
+      string message;
+    };
+  };
+};

@@ -1,0 +1,19 @@
+
+tag_board:
+  family: tag36h11
+  tag_size_mm: 50.0
+  board_name: board_4x_tag36h11
+  ids: [0, 1, 2, 3]
+  layout:
+    - id: 0
+      center_mm: [-55.0,  55.0, 0.0]
+    - id: 1
+      center_mm: [ 55.0,  55.0, 0.0]
+    - id: 2
+      center_mm: [-55.0, -55.0, 0.0]
+    - id: 3
+      center_mm: [ 55.0, -55.0, 0.0]
+  corner_order: clockwise_from_top_left
+
+
+

@@ -1,0 +1,17 @@
+#include "geometry_msgs/msg/Polygon.idl"
+#include "geometry_msgs/msg/Quaternion.idl"
+#include "geometry_msgs/msg/TwistWithCovariance.idl"
+#include "std_msgs/msg/Header.idl"
+
+module costmap_converter_msgs {
+  module msg {
+    struct ObstacleMsg {
+      std_msgs::msg::Header header;
+      geometry_msgs::msg::Polygon polygon;
+      double radius;
+      int64 id;
+      geometry_msgs::msg::Quaternion orientation;
+      geometry_msgs::msg::TwistWithCovariance velocities;
+    };
+  };
+};

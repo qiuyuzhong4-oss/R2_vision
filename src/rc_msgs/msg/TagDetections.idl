@@ -1,0 +1,9 @@
+#include "rc_msgs/msg/TagDetection.idl"
+
+module rc_msgs {
+  module msg {
+    struct TagDetections {
+      sequence<rc_msgs::msg::TagDetection> detections;
+    };
+  };
+};

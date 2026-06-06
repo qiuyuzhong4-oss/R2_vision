@@ -1,0 +1,10 @@
+module rc_msgs {
+  module msg {
+    struct StepCmd {
+      uint8 template_id;
+      uint8 travel_dir;
+      float target_yaw_rad;
+      float yaw_tolerance_rad;
+    };
+  };
+};

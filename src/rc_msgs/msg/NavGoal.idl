@@ -1,0 +1,13 @@
+module rc_msgs {
+  module msg {
+    struct NavGoal {
+      uint8 control_mode;
+      float x;
+      float y;
+      float angle;
+      float max_speed;
+      float tolerance;
+      float yaw_tolerance;
+    };
+  };
+};

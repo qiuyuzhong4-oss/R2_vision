@@ -1,0 +1,41 @@
+# ROS/colcon generated output
+build/
+install/
+log/
+
+# Local editor and assistant settings
+.vscode/
+.claude/
+.codex
+.agents/
+
+# CMake and compiler artifacts
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+*.o
+*.a
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime logs and temporary files
+*.log
+*.tmp
+*.swp
+*~
+
+# Large binary assets that should not be pushed through regular Git
+src/rc_nav/rc_localization/FAST_LIO/doc/*.gif
+src/rc_nav/rc_localization/FAST_LIO/doc/*.pdf
+src/rc_nav/rc_nav_bringup/PCD/*.pcd
+src/rc_nav/rc_simulation/livox_laser_simulation_RO2/scan_mode/*.csv
+src/rc_camera/model/*.pt

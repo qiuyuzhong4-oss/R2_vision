@@ -1,0 +1,4 @@
+uint8 template_id
+uint8 travel_dir
+float32 target_yaw_rad
+float32 yaw_tolerance_rad

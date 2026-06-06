@@ -1,0 +1,17 @@
+/small_gicp_relocalization:
+  ros__parameters:
+    use_sim_time: true
+    num_threads: 4
+    num_neighbors: 20
+    global_leaf_size: 0.1
+    registered_leaf_size: 0.05
+    max_dist_sq: 3.0
+    max_iterations: 50
+    map_frame: "map"
+    odom_frame: "odom"
+    base_frame: "livox_frame"
+    robot_base_frame: "base_link"
+    lidar_frame: "livox_frame"
+    prior_pcd_file: ""
+    init_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] # x,y,z,roll,pitch,yaw
+    input_cloud_topic: "cloud_registered"

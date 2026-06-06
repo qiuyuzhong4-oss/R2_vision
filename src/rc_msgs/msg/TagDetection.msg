@@ -1,0 +1,9 @@
+uint16 tag_id
+float32 distance
+float32 depth_real
+bool has_depth
+float32 roll
+float32 pitch
+float32 yaw
+float32 center_x
+float32 center_y

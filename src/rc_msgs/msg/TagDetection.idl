@@ -1,0 +1,15 @@
+module rc_msgs {
+  module msg {
+    struct TagDetection {
+      uint16 tag_id;
+      float distance;
+      float depth_real;
+      boolean has_depth;
+      float roll;
+      float pitch;
+      float yaw;
+      float center_x;
+      float center_y;
+    };
+  };
+};

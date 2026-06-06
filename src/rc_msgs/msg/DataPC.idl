@@ -1,0 +1,37 @@
+module rc_msgs {
+  module msg {
+    struct DataPC {
+      uint8 command_cmd;
+      float vx;
+      float vy;
+      float wz;
+      uint8 pole_mode;
+      float pole_lift_front;
+      float pole_lift_back;
+      uint8 step_template;
+      uint8 step_travel_dir;
+      float step_target_yaw_rad;
+      float step_yaw_tolerance_rad;
+      float qw;
+      float qx;
+      float qy;
+      float qz;
+      float roll;
+      float pitch;
+      float yaw;
+      uint8 arm_simple_mode;
+      uint8 arm_simple_point_mode;
+      uint8 arm_simple_suction;
+      float arm_simple_target_joint1_rad;
+      float arm_simple_target_joint2_rad;
+      uint8 rod_new_mode;
+      uint8 rod_new_pose;
+      uint8 rod_new_grip;
+      float rod_new_target_angle_rad;
+      uint8 ore_store_mode;
+      uint8 ore_store_force_rehome;
+      float ore_store_platform_target_rad;
+      uint8 auto_action;
+    };
+  };
+};

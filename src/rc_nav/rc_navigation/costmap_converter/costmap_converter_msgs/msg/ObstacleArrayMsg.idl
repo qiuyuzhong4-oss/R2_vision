@@ -1,0 +1,11 @@
+#include "costmap_converter_msgs/msg/ObstacleMsg.idl"
+#include "std_msgs/msg/Header.idl"
+
+module costmap_converter_msgs {
+  module msg {
+    struct ObstacleArrayMsg {
+      std_msgs::msg::Header header;
+      sequence<costmap_converter_msgs::msg::ObstacleMsg> obstacles;
+    };
+  };
+};

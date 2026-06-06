@@ -1,0 +1,11 @@
+#include "std_msgs/msg/Header.idl"
+#include "teb_msgs/msg/TrajectoryPointMsg.idl"
+
+module teb_msgs {
+  module msg {
+    struct TrajectoryMsg {
+      std_msgs::msg::Header header;
+      sequence<teb_msgs::msg::TrajectoryPointMsg> trajectory;
+    };
+  };
+};

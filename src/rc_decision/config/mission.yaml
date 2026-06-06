@@ -1,0 +1,412 @@
+# R2 任务统一配置文件
+#
+# 固定任务航点只维护在本文件里：
+#   birth        出生点，仅用于记录起点或后续需要回退时使用
+#   weapon_pick  取武器头点，导航到这里后进入取武器头动作
+#   zone3_a      三区第一个过渡航点
+#   zone3_b      三区第二个过渡航点
+#   ore_drop     放矿点，当前任务终点
+#
+# 梅林内部路径不在这里写死，由 kfs_planner_node 根据 /operator/kfs_info
+# 动态生成 /r2/waypoint_sequence 和 /r2/step_sequence。
+#
+# yaw 和 yaw_tolerance 单位为 rad，速度单位为 m/s，距离容差单位为 m，撑杆 lift 单位为 rad。
+# wait 单位为 s；航点到达后 route_executor 会等待该时间再执行下一个航点。
+
+mission:
+  # 全局坐标系，固定航点默认都在 map 下。
+  frame_id: map
+
+  # true 时 mission_manager_node 启动后立即开始任务；实机调试建议 false。
+  auto_start: false
+
+  # 单个导航目标失败后的最大重试次数。
+  max_nav_retry: 2
+
+  # 单个导航目标的超时时间。
+  nav_timeout_s: 0.0
+
+  # 请求梅林/KFS 规划后的等待超时时间。
+  merlin_plan_timeout_s: 3.0
+
+  # route_executor 收到执行梅林路线命令后，等待动态航点到达的时间。
+  merlin_waypoint_wait_timeout_s: 2.0
+
+  # 默认导航控制模式：0=rc_simpal_move PID 直控，1=Nav2 action 转发。
+  default_control_mode: 0
+
+  # 固定航点没有单独配置 speed/tolerance/yaw_tolerance 时使用这些默认值。
+  default_wait: 0.0
+  default_speed: 0.4
+  default_tolerance: 0.35
+  default_yaw_tolerance: 0.0523598776
+  default_pole_mode: 0
+  default_pole_lift: [0.0, 0.0]
+
+  # route_executor 启动后立即下发一次初始撑杆命令。
+  # 默认使用 birth 航点里的 pole_mode/pole_lift，避免车在出生点但没有路线命令时撑杆不动作。
+  initial_pole_waypoint: birth
+  initial_pole_publish_count: 10
+  initial_pole_publish_period_s: 0.2
+
+  # 任务节点之间的 ROS 话题。一般不需要改，除非系统话题命名变化。
+  topics:
+    mission_cmd: /r2/mission_cmd
+    mission_state: /r2/mission_state
+    route_command: /r2/route_command
+    route_state: /r2/route_state
+    weapon_command: /r2/weapon_command
+    weapon_state: /r2/weapon_state
+    merlin_command: /r2/merlin_command
+    merlin_state: /r2/merlin_state
+    merlin_waypoints_ready: /r2/merlin_waypoints_ready
+    kfs_info: /operator/kfs_info
+    plan_status: /r2/plan_status
+    waypoint_sequence: /r2/waypoint_sequence
+    step_sequence: /r2/step_sequence
+    nav_goal: /nav_goal
+    nav_status: /nav_status
+    data_ai: /data_ai
+    data_mcu: /data_mcu
+    docking_done: /r2/docking_done
+
+  # 所有固定任务航点只放这里。实机调点时只改本文件，不改节点代码。
+  #
+  # 每个航点字段：
+  #   x/y        map 坐标系下目标点位置，单位 m
+  #   yaw        到点后车头朝向，单位 rad
+  #   speed      该点导航速度上限，单位 m/s
+  #   tolerance  到点距离容差，单位 m
+  #   yaw_tolerance  到点 yaw 容差，单位 rad
+  #   wait       到点后等待时间，单位 s；未配置时不等待
+  #   pole_mode  撑杆控制模式，0=放松，其它=主动控制
+  #   pole_lift  撑杆目标高度/角度，[front, back]，单位 rad
+  waypoints:
+    # 出生点：当前任务不主动导航到这里，只作为起始位置记录。
+    birth:
+      x: -0.04
+      y: -0.47
+      yaw: -0.0
+      speed: 0.20
+      tolerance: 0.1
+      yaw_tolerance: 0.1
+      wait: 0.0
+      pole_mode: 1
+      pole_lift: [3.0, 3.0]
+
+    # 取武器头点：任务开始后第一个导航目标。
+    # 到达后 mission_manager_node 会触发 weapon_head_node 下发取武器头动作。
+    weapon_pick:
+      x: -0.87
+      y: -0.45
+      yaw: 0.0
+      speed: 0.40
+      tolerance: 0.11
+      yaw_tolerance: 0.1
+      wait: 0.0
+      pole_mode: 1
+      pole_lift: [3.0, 3.0]
+
+    # 取矛头连续航点 1-6：参数先保持和 weapon_pick 一致，实机调点时只改坐标/yaw。
+    weapon_pick_1:
+      x: -0.92
+      y: -1.40
+      yaw: 0.0
+      speed: 0.40
+      tolerance: 0.03
+      yaw_tolerance: 0.15
+      wait: 0.0
+      pole_mode: 1
+      travel_pole_lift: [3.0, 3.0]
+      arrival_pole_feedback_tolerance: 0.1
+      pole_lift: [21.62, 21.62]
+      pre_post_pole_auto_action: 7
+      pre_post_pole_auto_action_timeout_s: 0.0
+      pre_post_pole_auto_action_repeat_period_s: 0.5
+      post_pole_mode: 1
+      post_pole_lift: [3.0, 3.0]
+      post_pole_feedback_tolerance: 0.1
+
+    weapon_pick_2:
+      x: 0.0
+      y: 0.0
+      yaw: 0.0
+      speed: 0.35
+      tolerance: 0.1
+      yaw_tolerance: 0.11
+      wait: 0.0
+      pole_mode: 0
+      pole_lift: [0.0, 0.0]
+
+    weapon_pick_3:
+      x: -0.86
+      y: -1.32
+      yaw: 0.00
+      speed: 0.35
+      tolerance: 0.30
+      yaw_tolerance: 0.15
+      wait: 5.0
+      pole_mode: 1
+      pole_lift: [24.712, 24.7189]
+
+    weapon_pick_4:
+      x: 0.0
+      y: 0.0
+      yaw: 0.0
+      speed: 0.35
+      tolerance: 0.30
+      yaw_tolerance: 0.15
+      wait: 0.0
+      pole_mode: 1
+      pole_lift: [0.0, 0.0]
+
+    weapon_pick_5:
+      x: 0.0
+      y: 0.0
+      yaw: 0.0
+      speed: 0.35
+      tolerance: 0.30
+      yaw_tolerance: 0.15
+      wait: 0.0
+      pole_mode: 1
+      pole_lift: [0.0, 0.0]
+
+    weapon_pick_6:
+      x: 0.0
+      y: 0.0
+      yaw: 0.0
+      speed: 0.35
+      tolerance: 0.30
+      yaw_tolerance: 0.1
+      wait: 0.0
+      pole_mode: 1
+      pole_lift: [0.0, 0.0]
+#对接航点
+    docking:
+      x: -0.91
+      y: -0.65
+      yaw: -3.12
+      speed: 0.5
+      tolerance: 0.15
+      yaw_tolerance: 0.15
+      wait: 0.0
+      pole_mode: 1
+      pole_lift: [3.0, 3.0]
+      post_pole_mode: 1
+      post_pole_lift: [0.0, 0.0]
+      post_pole_feedback_tolerance: 0.1
+      post_pole_wait: 0.0
+      pre_next_pole_mode: 1
+      pre_next_pole_lift: [3.0, 3.0]
+      pre_next_pole_feedback_tolerance: 0.1
+
+    # 三区航点 1：梅林出口后进入三区的第一个过渡点。
+    zone3_a:
+      x: 0.0
+      y: 0.0
+      yaw: 0.0
+      speed: 0.45
+      tolerance: 0.35
+      yaw_tolerance: 0.0523598776
+      wait: 0.0
+      pole_mode: 1
+      pole_lift: [3.0, 3.0]
+
+    # 三区航点 2：三区内第二个过渡点，用于调整车身位置和朝向。
+    zone3_b:
+      x: 0.0
+      y: 0.0
+      yaw: 0.0
+      speed: 0.45
+      tolerance: 0.35
+      yaw_tolerance: 0.0523598776
+      wait: 0.0
+      pole_mode: 0
+      pole_lift: [0.0, 0.0]
+
+    # 放矿点：当前任务终点。后续如果要接放矿动作，也从这里触发。
+    ore_drop:
+      x: 0.0
+      y: 0.0
+      yaw: 0.0
+      speed: 0.40
+      tolerance: 0.35
+      yaw_tolerance: 0.0523598776
+      wait: 0.0
+      pole_mode: 0
+      pole_lift: [0.0, 0.0]
+
+  # 固定路线由上面的航点组合而成。
+  # 目前每个阶段只跑一个固定点，保留列表结构是为了后续扩展多点路线。
+  routes:
+    # 出生点后导航到取武器头点。
+    to_weapon:
+      - weapon_pick
+
+    # 取头后的导航链：到 weapon_pick_1 后抬杆确认，再去 docking 落杆。
+    weapon_pick_action:
+      - weapon_pick_1
+      - docking
+
+    # 梅林出口后，先跑到三区第一个航点。
+    zone3_a:
+      - zone3_a
+
+    # 三区第二个航点。
+    zone3_b:
+      - zone3_b
+
+    # 最后跑到放矿点。
+    ore_drop:
+      - ore_drop
+
+  # 取武器头/对接阶段参数。
+  weapon:
+    # rc_serial_driver 协议里 PC_AUTO_ACTION_ROD_SPEARHEAD = 7。
+    pick_auto_action_id: 7
+
+    # 下发取武器头动作后等待下位机反馈成功的超时时间。
+    pick_timeout_s: 10.0
+
+    # 等待对接完成的超时时间；0 表示不超时，适合人工调试。
+    docking_timeout_s: 0.0
+
+    # 取武器头动作未完成时，重复发布 /data_ai auto_action 的周期。
+    auto_action_repeat_period_s: 0.5
+
+    # 允许通过 /r2/weapon_command 发布 pick_done 跳过下位机取头反馈。
+    accept_manual_pick_done: true
+
+  # 梅林取矿动作参数。
+  # route_executor 到达 Merlin PICK 航点后，根据源/目标方块高度选择：
+  #   4=正向取400mm矿，5=正向取200mm矿，6=反向取200mm矿。
+  # 取矿成功后发送 10 帧 CHAMBER，再关闭吸盘，然后继续导航。
+  merlin_pick:
+    pick_action_timeout_s: 10.0
+    pick_action_repeat_period_s: 0.2
+    chamber_frame_count: 10
+    chamber_repeat_period_s: 0.05
+    suction_release_frames: 1
+    suction_release_repeat_period_s: 0.05
+    suction_release_mode: 0
+    suction_release_point_mode: 0
+
+  # 梅林/KFS 规划默认输入。
+  # 如果上层会实时发布 /operator/kfs_info，这里只作为调试默认值。
+  merlin_plan:
+    # 默认规划输入只是占位示例，比赛前应由遥控器/上层发布真实 /operator/kfs_info，
+    # 或在这里改为真实默认值。
+    r2_mask: 1170
+    fake_mask: 32
+    r1_mask: 0
+    target_count: 2
+    prefer: 1
+    start_dir: 2
+
+# KFS 梅林路径规划节点参数。
+# KFS 和台阶参数也维护在本文件，rc_decision 只维护一个 YAML。
+kfs_planner:
+  ros__parameters:
+    input_topic: /operator/kfs_info
+    action_sequence_topic: /r2/action_sequence
+    waypoint_sequence_topic: /r2/waypoint_sequence
+    step_sequence_topic: /r2/step_sequence
+    plan_status_topic: /r2/plan_status
+
+    # 起始车头方向和摆正行进方向：0=N, 1=E, 2=S, 3=W。
+    start_dir: 2
+    straight_dir: 2
+
+    # 台阶命令默认 yaw 容差和行进方向。
+    step_yaw_tolerance_rad: 0.0523598776
+    default_travel_dir: 0
+
+    # KFS 动态航点默认执行参数。waypoint_sequence 会带上这些字段。
+    default_wait: 0.0
+    default_speed: 0.45
+    default_tolerance: 0.35
+    default_yaw_tolerance: 0.0523598776
+    # pole_mode: 0=放松，其它=主动控制；default_pole_lift=[front, back]，单位 rad。
+    default_pole_mode: 1
+    default_pole_lift: [3.0, 3.0]
+
+    # KFS 路径规划代价。
+    move_cost: 10
+    up_cost: 8
+    down_cost: 4
+    turn90_cost: 5
+    turn180_cost: 10
+    pickup_cost: 15
+    exit_cost: 3
+    r1_clear_cost: 20
+    allow_r1_clear: true
+    near_fake_cost: 30
+    near_r1_cost: 10
+    exit_bias: [0, 5, 10]
+
+    # 梅林 12 个方块高度等级和台阶高度。
+    heights: [2, 1, 2, 1, 2, 3, 2, 3, 2, 1, 2, 1]
+    step_heights_cm: [40, 20, 40, 20, 40, 60, 40, 60, 40, 20, 40, 20]
+    outside_height: 0
+
+    # 梅林 12 个方块中心航点，[x, y, yaw] 展平，顺序对应方块 0-11。
+    # 当前为占位坐标，实机前必须替换为 RC_2026 实测坐标。
+    cell_waypoints: [
+      0.00, 0.00, 0.0, 0.45, 0.00, 0.0, 0.90, 0.00, 0.0,
+      0.00, 0.45, 0.0, 0.45, 0.45, 0.0, 0.90, 0.45, 0.0,
+      0.00, 0.90, 0.0, 0.45, 0.90, 0.0, 0.90, 0.90, 0.0,
+      0.00, 1.35, 0.0, 0.45, 1.35, 0.0, 0.90, 1.35, 0.0
+    ]
+
+    # 梅林入口航点，分别对应入口行方块 0/1/2。
+    # 每个航点 9 个数：
+    # [x, y, yaw, wait, speed, tolerance, pole_mode, pole_lift_front, pole_lift_back]。
+    entrance_waypoints: [
+      -2.27, -0.18, 3.09, 0.0, 0.45, 0.11, 1, 3.0, 3.0,
+      -2.32,  1.00, 3.10, 0.0, 0.45, 0.11, 1, 3.0, 3.0,
+      -2.23,  2.16, 3.11, 0.0, 0.45, 0.11, 1, 3.0, 3.0
+    ]
+
+    # 梅林出口航点，分别对应出口行方块 9/10/11。
+    # 每个航点 9 个数：
+    # [x, y, yaw, wait, speed, tolerance, pole_mode, pole_lift_front, pole_lift_back]。
+    exit_waypoints: [
+      0.00, 1.80, 1.5708, 0.0, 0.45, 0.35, 1, 0.0, 0.0,
+      0.45, 1.80, 1.5708, 0.0, 0.45, 0.35, 1, 0.0, 0.0,
+      0.90, 1.80, 1.5708, 0.0, 0.45, 0.35, 1, 0.0, 0.0
+    ]
+
+    # 每个方块取左右相邻矿时的雷达 yaw。
+    # 每个方块 2 个数，[left_yaw, right_yaw]，12 个方块共 24 个数。
+    cell_side_radar_yaws: [
+      1.5708, -1.5708,
+      1.5708, -1.5708,
+      1.5708, -1.5708,
+      1.5708, -1.5708,
+      1.5708, -1.5708,
+      1.5708, -1.5708,
+      1.5708, -1.5708,
+      1.5708, -1.5708,
+      1.5708, -1.5708,
+      1.5708, -1.5708,
+      1.5708, -1.5708,
+      1.5708, -1.5708
+    ]
+
+# 台阶触发节点参数。
+# step_node 消费 KFS planner 输出的 /r2/step_sequence，并在到达触发点后发布 /step_cmd。
+step_node:
+  ros__parameters:
+    waypoint_sequence_topic: /r2/waypoint_sequence
+    step_sequence_topic: /r2/step_sequence
+    nav_status_topic: /nav_status
+    data_mcu_topic: /data_mcu
+    step_cmd_topic: /step_cmd
+
+    publish_rate_hz: 20.0
+    step_repeat_period_s: 0.1
+    trigger_position_tolerance: 0.20
+    trigger_yaw_tolerance_rad: 0.0872665
+    require_trigger_yaw: true
+    clear_template_on_finish: true
+    abort_on_step_failure: true

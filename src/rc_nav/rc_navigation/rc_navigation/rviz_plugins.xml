@@ -1,0 +1,7 @@
+<library path="rc_navigation_coordinate_panel">
+  <class name="rc_navigation/Coordinates"
+         type="rc_navigation::CoordinatePanel"
+         base_class_type="rviz_common::Panel">
+    <description>Shows robot pose and last clicked map point coordinates.</description>
+  </class>
+</library>

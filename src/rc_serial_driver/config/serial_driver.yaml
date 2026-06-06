@@ -1,0 +1,30 @@
+rc_serial_driver:
+  ros__parameters:
+    device_name: /dev/ttyUSB0
+    baud_rate: 115200
+    reconnect_interval_ms: 1000
+    heartbeat_period_ms: 100
+    enable_imu_forward: true
+    step_cmd_repeat_period_ms: 100
+    step_cmd_repeat_timeout_ms: 3000
+    attitude_source: tf
+    attitude_fixed_frame: map
+    attitude_fallback_fixed_frame: lidar_odom
+    attitude_child_frame: base_link
+    imu_period_ms: 20
+    enable_chassis_vx_filter: true
+    invert_chassis_vx: false
+    invert_chassis_wz: false
+    chassis_vx_filter_alpha: 0.12
+    chassis_vx_accel_limit: 0.25
+    chassis_vx_deadband: 0.02
+    chassis_vy_deadband: 0.03
+    enable_statistics: true
+    data_mcu_topic: /data_mcu
+    data_pc_topic: /data_pc
+    data_pc_step_topic: /data_pc_step
+    serial_tx_raw_topic: /serial_tx_raw
+    data_ai_topic: /data_ai
+    step_cmd_topic: /step_cmd
+    cmd_vel_topic: /cmd_vel_move
+    imu_topic: /imu/data

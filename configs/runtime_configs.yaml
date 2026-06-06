@@ -1,0 +1,10 @@
+
+runtime:
+  branch_note: bootstrap project example config
+  use_pnp_ransac: true
+  solvepnp_flag: SOLVEPNP_ITERATIVE
+  show_visualization: true
+  save_visualization: false
+  visualization_dir: results/generated
+  camera_to_board_unit: meter
+  output_pose_format: euler_xyz

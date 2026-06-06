@@ -1,0 +1,37 @@
+camera_detection_node:
+  ros__parameters:
+    # Low-load defaults for running together with LiDAR/navigation.
+    enable_camera1: true
+    enable_camera2: false
+    camera1_serial: ""
+    camera2_serial: ""
+    camera1_frame: camera1
+    camera2_frame: camera2
+    world_frame: map
+
+    width: 640
+    height: 480
+    fps: 15
+    camera_wait_ms: 80
+    poll_attempts: 4
+
+    # Total processing rate. With two cameras and round-robin enabled, each
+    # camera gets roughly half of this rate.
+    inference_hz: 4.0
+    round_robin_cameras: true
+    show_debug: false
+
+    # Models default to package-local files under share/rc_camera_driver/model.
+    # Keep camera2 and debug windows disabled to avoid competing with LiDAR.
+    enable_kfs_model: true
+    enable_gan_model: false
+    enable_weapon_model: true
+    kfs_model_path: ""
+    gan_model_path: ""
+    weapon_model_path: ""
+    model_imgsz: 320
+    conf_threshold: 0.5
+
+    detected_pose_topic: /detected_objects
+    detected_info_topic: /detected_objects_info
+    camera_status_topic: /camera_detection_status

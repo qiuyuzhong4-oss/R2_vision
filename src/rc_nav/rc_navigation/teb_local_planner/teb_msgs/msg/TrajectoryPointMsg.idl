@@ -1,0 +1,14 @@
+#include "builtin_interfaces/msg/Duration.idl"
+#include "geometry_msgs/msg/Pose.idl"
+#include "geometry_msgs/msg/Twist.idl"
+
+module teb_msgs {
+  module msg {
+    struct TrajectoryPointMsg {
+      geometry_msgs::msg::Pose pose;
+      geometry_msgs::msg::Twist velocity;
+      geometry_msgs::msg::Twist acceleration;
+      builtin_interfaces::msg::Duration time_from_start;
+    };
+  };
+};

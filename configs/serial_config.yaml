@@ -1,0 +1,10 @@
+/rm_serial_driver:
+  ros__parameters:
+    # 串口设备配置
+    device_name: /dev/ttyUSB0        # 串口设备路径
+    baud_rate: 115200                 # 波特率
+
+    # 可选参数（使用默认值）
+    # reconnect_interval_ms: 1000     # 重连间隔（毫秒）
+    # enable_statistics: true         # 启用统计信息
+    # topic_prefix: serial            # 话题前缀
